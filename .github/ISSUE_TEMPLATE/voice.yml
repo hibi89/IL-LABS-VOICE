@@ -1,0 +1,38 @@
+name: 음성 기능 개발 요청
+description: 새 화자·직업·언어·톤 또는 제작 기능을 제안합니다.
+title: "[개발] "
+body:
+  - type: markdown
+    attributes:
+      value: "이 저장소는 공개입니다. 의뢰인 이름, 연락처, 미공개 원고, 녹음 원본, 비공개 링크와 키는 적지 마세요. 가상 예문을 사용해 주세요."
+  - type: dropdown
+    id: type
+    attributes:
+      label: 필요한 기능
+      options:
+        - 배역과 직업
+        - 발화 톤과 감정
+        - 언어와 발음
+        - 타이밍과 자막
+        - 검수와 편집
+        - 기타
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: 어떤 장면에서 무엇이 필요한가요?
+      placeholder: "예시) 스포츠 중계에서 선수 이름을 또렷하게 말하면서 마지막 한 단어를 점등에 맞춰야 합니다."
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: 공개 가능한 예문과 목표 길이
+      description: 언어, 인원, 말투, 시간, 필요한 파일 형식을 함께 적어 주세요.
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 여부를 어떻게 확인하면 될까요?
+    validations:
+      required: true

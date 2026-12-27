@@ -1,0 +1,24 @@
+name: 음성 품질 문제
+description: 발음 오류·누락·호흡·음색 변화 등을 기록합니다.
+title: "[품질] "
+body:
+  - type: input
+    id: track
+    attributes:
+      label: 공개 샘플의 버전과 파일명
+      placeholder: "예시) 003 / F.wav"
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: 문제가 들리는 시점과 증상
+      description: 공개 가능한 예문만 사용하세요. 개인정보나 미공개 의뢰 파일은 첨부하지 마세요.
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: 기대한 발음이나 연기
+    validations:
+      required: true

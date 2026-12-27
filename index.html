@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영일이의 목소리 · IL LABS VOICE</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f4f9;color:#071742;margin:0;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}main{max-width:920px;margin:auto;padding:22px}button,input,select{font:inherit;border:1px solid #cbd3df;border-radius:12px;background:white;color:inherit;padding:10px;cursor:pointer}button:hover,button[aria-current=true]{border-color:#6483e2;background:#eef2ff}input{min-width:0;flex:1;cursor:text}header,.controls,.row,section{display:flex;align-items:center;gap:12px}header{justify-content:space-between;margin-bottom:20px}header img{width:158px;display:block;border-radius:6px}a{color:#24468c}section{background:white;padding:24px;border-radius:22px;gap:26px}section img{width:105px;display:block}#bird{font-size:12px;font-weight:700;border:0}h1{font-size:clamp(20px,4vw,32px);line-height:1.3;margin:0 0 8px}p{margin:5px 0}small{font-size:13px;color:#465579}.deck{background:#06153f;color:white;border-radius:18px;padding:18px 22px;position:sticky;top:6px;margin:16px 0;box-shadow:0 6px 20px #06153f18}audio{display:block;width:100%;height:42px;margin:10px 0}.deck a,.deck small{color:#baccff}.deck a{float:right}nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}nav button{font-size:13px;padding:7px 12px}.row{width:100%;text-align:left;margin:5px 0}.row strong{color:#3551aa;font-size:13px;min-width:55px}.row span{flex:1;overflow-wrap:anywhere}.controls{flex-wrap:wrap}.controls select{max-width:100%}#count{margin-top:16px}#notice{font-size:12px;line-height:1.4}
+@media(max-width:540px){main{padding:13px}section{gap:10px;padding:14px}section img{width:70px}section p{font-size:13px}#bird{padding:2px}.controls input{flex-basis:100%}.row{gap:6px}.deck{padding:14px}header img{width:134px}}
+</style>
+<main><header><img src="brand/il-labs.png" alt="IL LABS"><a href="https://github.com/hibi89/IL-LABS-VOICE/issues/new/choose">개발 요청 ↗</a></header>
+<section><button id="bird"><img src="brand/yeongil.svg" alt="영일이">첫 울음 듣기</button><div><h1>영일이의 목소리</h1><p>모음 하나에서 두 사람의 대화까지. 15개 버전의 합성 음성을 들어보세요.</p><small>제작 실험과 실패작을 포함한 AI 합성 음성입니다.</small></div></section>
+<nav><button id="high">버전별 대표작</button><button id="all">전체 목록</button><button id="compare">홈쇼핑 012 → 014</button><button id="recent">최신 10장면</button></nav>
+<div class="deck"><a id="save" download>파일 저장</a><b id="now"></b><audio controls preload="none" id="player"></audio><div id="notice"></div></div>
+<div class="controls"><select id="version" aria-label="버전"><option value="">모든 버전</option></select><input id="q" placeholder="제목 · 배역 · 파일명 검색" aria-label="검색"><label><input id="auto" type="checkbox"> 이어 듣기</label></div>
+<p id="count"></p><div id="list"></div></main>
+<script src="tracks.js"></script>
+<script>
+const $=id=>document.getElementById(id),a=$('player'),items=window.tracks;
+let queue=[],base=[],current;
+const lookup=path=>items.find(t=>t.file.endsWith('/'+path));
+const lead=['001/demo.mp3','002/b2.wav','003/F.wav','004/IL004.mp3','005/005-FirstWords.mp3','006/006-Hungry.mp3','007/007-Allowance.mp3','008/wish2.mp3','009/Doorstep.mp3','010/Preview.mp3','011/jb01-A.mp3','012/fine.mp3','013/Three.mp3','014/Four.mp3','014.1/Ten.mp3'].map(lookup);
+for(const v of new Set(items.map(t=>t.version)))$('version').add(new Option(v,v));
+function pick(t,start=true){current=t;$('save').href=t.file;$('now').textContent=t.version+'　'+t.title;a.src=t.file;
+$('notice').textContent=t.file.startsWith('research/')?'비상업 연구용 · Kyubyong Park, KSS (2018) 기반 재합성 · CC BY-NC-SA 4.0':'AI 합성 음성 · IL LABS VOICE';
+if(start)a.play().catch(e=>{if(e.name!=='AbortError')$('notice').textContent='파일 위치를 확인하세요. ZIP 전체를 풀어야 합니다.'});mark()}
+function mark(){for(const b of $('list').children)b.setAttribute('aria-current',String(b.dataset.file===current?.file))}
+function draw(){let term=$('q').value.trim().toLowerCase(),v=$('version').value;
+queue=base.filter(t=>(!v||t.version===v)&&(t.title+' '+t.file).toLowerCase().includes(term));
+$('count').textContent=queue.length+'개 · '+(base===lead?'버전별 대표작':'선택 목록');
+$('list').replaceChildren(...queue.map(t=>{const b=document.createElement('button');b.className='row';b.dataset.file=t.file;
+for(const [tag,txt] of [['strong','▶ '+t.version],['span',t.title],['small',t.seconds.toFixed(1)+'초']]){let el=document.createElement(tag);el.textContent=txt;b.append(el)}
+b.onclick=()=>pick(t);return b}));mark()}
+function show(t){base=t;$('q').value='';$('version').value='';draw();if(t.length)pick(t[0],false)}
+$('bird').onclick=()=>pick(lookup('003/F.wav'));$('high').onclick=()=>show(lead);$('all').onclick=()=>show(items);
+$('compare').onclick=()=>show(['012/fine.mp3','013/01.mp3','014/01.mp3'].map(lookup));
+$('recent').onclick=()=>show(items.filter(t=>t.version==='014.1'&&/\d\d_/.test(t.file)));
+$('version').onchange=$('q').oninput=()=>{base=items;draw()};
+a.onended=()=>{let i=queue.indexOf(current);if($('auto').checked&&i>=0&&queue[i+1])pick(queue[i+1])};
+show(lead)
+</script></html>
