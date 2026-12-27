@@ -2,6 +2,26 @@
 
 # IL LABS VOICE
 
+## [목소리 고르기 → 장면별 A/B 선택표](VOICES.md)
+
+**화자 19명 · 연기 스타일 31개 · 장면 175개 · 비교 음원 350개**  
+먼저 같은 대사의 A와 B를 들어보세요. 마음에 드는 **장면 ID와 시안**을 함께 적으면 다른 편집자도 같은 설정을 찾을 수 있습니다.
+
+| 만들고 싶은 영상 | 장면 ID | A 듣기 | B 듣기 |
+|---|---|---|---|
+| 홈쇼핑 쇼호스트 · 추가 구성 안내 | `nv01` | [A · 차분한 설명](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/012/fine.mp3) | [B · 밝은 제안](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/013/01.mp3) |
+| 홈쇼핑 쇼호스트 · 손님과 쇼호스트 | `nv02` | [A · 반문과 대답](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/012/duet.mp3) | [B · 시연 중 짧은 응답](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/013/02.mp3) |
+| 에디터 · 좁은 현관 뒤의 반전 | `ar01` | [A · 선을 살린 매거진 톤](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/011/ar01-A.mp3) | [B · 공간을 따라가는 저음](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/011/ar01-B.mp3) |
+| 크리에이터 · 결과부터 보여 주기 | `rl01` | [A · 시작부터 툭 던지기](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/011/rl01-A.mp3) | [B · 눈을 크게 뜬 발견](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/011/rl01-B.mp3) |
+| 안내원 · 파일 업로드 완료 | `ux01` | [A · 반복해도 편한 안내](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/011/ux01-A.mp3) | [B · 짧은 확인](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/011/ux01-B.mp3) |
+| 캐릭터 · 문을 여는 주문 | `gm01` | [A · 장엄한 소환](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/011/gm01-A.mp3) | [B · 낮은 음의 주문](https://raw.githubusercontent.com/hibi89/IL-LABS-VOICE/main/audio/011/gm01-B.mp3) |
+
+[화자별 음색과 연기 코드](VOICES.md#voices) · [직업·성별·톤 검색과 제작 명령](VOICES.md#commands) · [015 영어 자막과 카운트 연기](VOICES.md#english) · [전체 장면 찾기](VOICES.md#scenes)
+
+예를 들어 **“홈쇼핑 nv01 B, 화자는 유지하고 마지막 문장만 차분하게”**처럼 전달하세요. 제작 명령은 설치된 작업 환경에서 사용합니다. 이 저장소에서는 샘플을 바로 들을 수 있습니다.
+
+---
+
 **영일이는 어떻게 ‘아?’에서 대화까지 왔을까?**
 
 처음엔 모음 하나를 사람처럼 들리게 하는 게 목표였습니다. 세 번째 실험에서 나온 짧은 반문은 유난히 까마귀 소리 같았습니다. 그 소리가 IL LABS 마스코트 영일이의 첫 울음이 됐습니다.
